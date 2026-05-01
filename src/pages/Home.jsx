@@ -1,12 +1,9 @@
 "use client";
 
 import { Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
 import "../styles/home.css";
 
 export const Home = () => {
-  const { isAuthenticated } = useAuth();
-
   return (
     <div className="home-container">
       <div className="home-content">
@@ -19,20 +16,14 @@ export const Home = () => {
           you covered.
         </p>
 
-        {isAuthenticated ? (
-          <Link to="/events" className="btn btn-primary btn-large">
-            Go to Events
+        <div className="home-links">
+          <Link to="/login" className="btn btn-primary btn-large">
+            Login
           </Link>
-        ) : (
-          <div className="home-links">
-            <Link to="/login" className="btn btn-primary btn-large">
-              Login
-            </Link>
-            <Link to="/register" className="btn btn-secondary btn-large">
-              Register
-            </Link>
-          </div>
-        )}
+          <Link to="/register" className="btn btn-secondary btn-large">
+            Register
+          </Link>
+        </div>
       </div>
     </div>
   );

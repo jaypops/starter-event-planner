@@ -1,50 +1,8 @@
 "use client";
 
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-
-import { useNavigate, useParams } from "react-router-dom";
-import { useEffect } from "react";
-import { useEvents } from "../context/EventsContext";
-import { eventSchema } from "../schemas/event";
 import "../styles/event-form.css";
 
 export const EditEvent = () => {
-  const { id } = useParams();
-  const navigate = useNavigate();
-  const { events, updateEvent } = useEvents();
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors },
-  } = useForm({
-    resolver: zodResolver(eventSchema),
-  });
-
-  const event = events.find((e) => e.id === id);
-
-  useEffect(() => {
-    if (event) {
-      setValue("title", event.title);
-      setValue("description", event.description);
-      setValue("date", event.date.split("T")[0]);
-      setValue("time", event.time);
-      setValue("location", event.location);
-    }
-  }, [event, setValue]);
-
-  if (!event) {
-    return <div className="loading-container">Event not found</div>;
-  }
-
-  const onSubmit = (data) => {
-    updateEvent(event.id, {
-      ...data,
-    });
-    navigate("/events");
-  };
-
   return (
     <div className="form-container">
       <div className="form-card">
@@ -85,7 +43,7 @@ export const EditEvent = () => {
         </div>
         <h1>Edit Event</h1>
         <p className="form-subtitle">Update the details for your event</p>
-        <form onSubmit={handleSubmit(onSubmit)} className="event-form">
+        <form className="event-form">
           <div className="form-group">
             <label htmlFor="title">Event Title</label>
             <input
@@ -93,11 +51,7 @@ export const EditEvent = () => {
               type="text"
               placeholder="Birthday Party"
               autoComplete="off"
-              {...register("title")}
             />
-            {errors.title && (
-              <span className="error">{errors.title.message}</span>
-            )}
           </div>
 
           <div className="form-group">
@@ -106,11 +60,7 @@ export const EditEvent = () => {
               id="description"
               placeholder="Describe your event..."
               rows={4}
-              {...register("description")}
             />
-            {errors.description && (
-              <span className="error">{errors.description.message}</span>
-            )}
           </div>
 
           <div className="form-row">
@@ -119,11 +69,7 @@ export const EditEvent = () => {
               <input
                 id="date"
                 type="date"
-                {...register("date")}
               />
-              {errors.date && (
-                <span className="error">{errors.date.message}</span>
-              )}
             </div>
 
             <div className="form-group">
@@ -131,11 +77,7 @@ export const EditEvent = () => {
               <input
                 id="time"
                 type="time"
-                {...register("time")}
               />
-              {errors.time && (
-                <span className="error">{errors.time.message}</span>
-              )}
             </div>
           </div>
 
@@ -146,17 +88,12 @@ export const EditEvent = () => {
               type="text"
               placeholder="123 Main St, City, State"
               autoComplete="street-address"
-              {...register("location")}
             />
-            {errors.location && (
-              <span className="error">{errors.location.message}</span>
-            )}
           </div>
 
           <div className="form-actions">
             <button
               type="button"
-              onClick={() => navigate("/events")}
               className="btn btn-secondary"
             >
               Cancel

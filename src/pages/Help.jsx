@@ -1,6 +1,5 @@
 // Help page component
 import "../styles/Help.css";
-import { CiClock1 } from "react-icons/ci";
 
 export default function Help() {
   return (
@@ -14,12 +13,7 @@ export default function Help() {
         </header>
 
         <section className="help-section">
-          <h2>
-            <span className="section-icon">
-              <CiClock1 />
-            </span>
-            Navigation the App
-          </h2>
+          <h2>Navigation the App</h2>
           <div className="help-card">
             <h3>Main Navigation</h3>
             <ul className="help-list">

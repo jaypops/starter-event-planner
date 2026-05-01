@@ -3,15 +3,13 @@
 import { useState } from "react";
 
 import { Link, useLocation } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
 import "../styles/navigation.css";
 import Logo from "./Logo";
-import { LogOut, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { navLinks } from "../lib/nvalinks";
 
 export const Navigation = () => {
-  const { isAuthenticated, user, logout } = useAuth();
   const location = useLocation();
-  const fullName = user?.name.split(" ");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => {
@@ -42,46 +40,20 @@ export const Navigation = () => {
         </button>
 
         <div className={`navbar-menu ${isMenuOpen ? "navbar-menu-open" : ""}`}>
-          {isAuthenticated ? (
-            <>
-              <div className="navbar-user">
-                <span className="user-name">Welcome, {fullName?.[0]}</span>
-                <button onClick={logout} className="btn btn-secondary btn-sm">
-                  <LogOut /> Logout
-                </button>
-              </div>
-            </>
-          ) : (
-            <>
+          {navLinks.map((nav) => {
+            return (
               <Link
-                to="/login"
+                key={nav.id}
+                to={nav.path}
                 className={`nav-link ${
-                  location.pathname === "/login" ? "active" : ""
+                  location.pathname === nav.path ? "active" : ""
                 }`}
                 onClick={closeMenu}
               >
-                Login
+                {nav.label}
               </Link>
-              <Link
-                to="/register"
-                className={`nav-link ${
-                  location.pathname === "/register" ? "active" : ""
-                }`}
-                onClick={closeMenu}
-              >
-                Register
-              </Link>
-              <Link
-                to="/help"
-                className={`nav-link ${
-                  location.pathname === "/help" ? "active" : ""
-                }`}
-                onClick={closeMenu}
-              >
-                Help?
-              </Link>
-            </>
-          )}
+            );
+          })}
         </div>
       </div>
     </nav>

@@ -1,33 +1,9 @@
 "use client";
 
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-
-import { useNavigate, Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import { loginSchema } from "../schemas/auth";
+import { Link } from "react-router-dom";
 import "../styles/auth.css";
 
 export const Login = () => {
-  const navigate = useNavigate();
-  const { login } = useAuth();
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm({
-    resolver: zodResolver(loginSchema),
-  });
-
-  const onSubmit = async (data) => {
-    try {
-      await login(data.email, data.password);
-      navigate("/events");
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   return (
     <div className="auth-container">
       <div className="auth-card">
@@ -62,7 +38,7 @@ export const Login = () => {
         </div>
         <h1>Welcome Back</h1>
         <p className="auth-subtitle">Sign in to continue to Event Planner</p>
-        <form onSubmit={handleSubmit(onSubmit)} className="auth-form">
+        <form className="auth-form">
           <div className="form-group">
             <label htmlFor="email">Email Address</label>
             <input
@@ -70,11 +46,7 @@ export const Login = () => {
               type="email"
               placeholder="you@example.com"
               autoComplete="email"
-              {...register("email")}
             />
-            {errors.email && (
-              <span className="error">{errors.email.message}</span>
-            )}
           </div>
 
           <div className="form-group">
@@ -84,11 +56,7 @@ export const Login = () => {
               type="password"
               placeholder="••••••••"
               autoComplete="current-password"
-              {...register("password")}
             />
-            {errors.password && (
-              <span className="error">{errors.password.message}</span>
-            )}
           </div>
 
           <button type="submit" className="btn btn-primary">

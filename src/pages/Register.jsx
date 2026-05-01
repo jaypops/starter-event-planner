@@ -1,40 +1,17 @@
 "use client";
 
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate, Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import { registerSchema } from "../schemas/auth";
+import { Link } from "react-router-dom";
 import "../styles/auth.css";
 import Logo from "../components/Logo";
 
 export const Register = () => {
-  const navigate = useNavigate();
-  const { register: registerUser } = useAuth();
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm({
-    resolver: zodResolver(registerSchema),
-  });
-
-  const onSubmit = async (data) => {
-    try {
-      await registerUser(data.email, data.password, data.name);
-      navigate("/events");
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   return (
     <div className="auth-container">
       <div className="auth-card">
         <Logo />
         <h1>Create Account</h1>
         <p className="auth-subtitle">Join Event Planner today</p>
-        <form onSubmit={handleSubmit(onSubmit)} className="auth-form">
+        <form className="auth-form">
           <div className="form-group">
             <label htmlFor="name">Full Name</label>
             <input
@@ -42,11 +19,7 @@ export const Register = () => {
               type="text"
               placeholder="John Doe"
               autoComplete="name"
-              {...register("name")}
             />
-            {errors.name && (
-              <span className="error">{errors.name.message}</span>
-            )}
           </div>
 
           <div className="form-group">
@@ -56,11 +29,7 @@ export const Register = () => {
               type="email"
               placeholder="you@example.com"
               autoComplete="email"
-              {...register("email")}
             />
-            {errors.email && (
-              <span className="error">{errors.email.message}</span>
-            )}
           </div>
 
           <div className="form-group">
@@ -70,11 +39,7 @@ export const Register = () => {
               type="password"
               placeholder="••••••••"
               autoComplete="new-password"
-              {...register("password")}
             />
-            {errors.password && (
-              <span className="error">{errors.password.message}</span>
-            )}
           </div>
 
           <div className="form-group">
@@ -84,11 +49,7 @@ export const Register = () => {
               type="password"
               placeholder="••••••••"
               autoComplete="new-password"
-              {...register("confirmPassword")}
             />
-            {errors.confirmPassword && (
-              <span className="error">{errors.confirmPassword.message}</span>
-            )}
           </div>
 
           <button type="submit" className="btn btn-primary">
